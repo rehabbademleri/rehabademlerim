@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Ürünler — Reha Badem Şekerleri</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html">
+        <img src="img/rehalogo.png" alt="Reha Badem Logo" class="logo">
+        <div class="brand-text">
+          <h1>Reha Badem Şekerleri</h1>
+          <p class="tag">&nbsp;</p>
+        </div>
+      </a>
+      <nav class="main-nav">
+        <a href="index.html">Ana Sayfa</a>
+        <a href="urunler.html">Ürünler</a>
+        <a href="hakkimizda.html">Hakkımızda</a>
+        <a href="iletisim.html">İletişim</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <h2 class="section-title">Tüm Ürünlerimiz</h2>
+    <div class="filter-bar">
+      <label>Filtre:
+        <select id="filter">
+          <option value="all">Tümü</option>
+          <option value="bademsekeri">Badem Şekeri</option>
+          <option value="kavrulmus">Kavrulmuş</option>
+        </select>
+      </label>
+      <input id="search" placeholder="Ürün ara..." />
+    </div>
+
+    <div id="products" class="product-grid">
+      <!-- Ürün kartları JS ile yüklenecek -->
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="about">
+        <h4>Reha Badem Şekerleri</h4>
+        <p>El yapımı, gelenekten gelen tatlar.</p>
+      </div>
+      <div class="contact">
+        <p>Telefon: +90 530 060 31 78</p>
+        <p>Email: info@rehabadem.com</p>
+      </div>
+      <div class="social">
+        <p>Sosyal: Instagram · Facebook · WhatsApp</p>
+      </div>
+    </div>
+    <div class="copyright">© 2025 Reha Badem — Tüm hakları saklıdır.</div>
+  </footer>
+
+  <script>
+    const products = [
+      {id:1, title:'Badem Şekeri — 500g', cat:'bademsekeri', price:'₺120', img:'img/badem2.svg'},
+      {id:2, title:'Badem Şekeri — 1kg', cat:'bademsekeri', price:'₺220', img:'img/badem3.svg'},
+      {id:3, title:'Kavrulmuş Badem', cat:'kavrulmus', price:'₺95 / 500g', img:'img/badem4.svg'}
+    ];
+
+    function renderProducts(list){
+      const cont = document.getElementById('products');
+      cont.innerHTML = '';
+      list.forEach(p=>{
+        const el = document.createElement('article');
+        el.className='product-card';
+        el.innerHTML = `<img src="${p.img}" alt="${p.title}"><h4>${p.title}</h4><p class="price">${p.price}</p><p class="muted">Lezzet garantili</p><a class="btn small" href="urun-detay.html?id=${p.id}">Detay</a>`;
+        cont.appendChild(el);
+      });
+    }
+
+    document.getElementById('filter').addEventListener('change', (e)=>{
+      const val = e.target.value;
+      if(val==='all') renderProducts(products);
+      else renderProducts(products.filter(p=>p.cat===val));
+    });
+
+    document.getElementById('search').addEventListener('input', (e)=>{
+      const q = e.target.value.toLowerCase();
+      renderProducts(products.filter(p=>p.title.toLowerCase().includes(q)));
+    });
+
+    // initial
+    renderProducts(products);
+  </script>
+</body>
+</html>
